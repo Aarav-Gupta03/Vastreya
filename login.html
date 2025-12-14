@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Clean background for particles */
+            position: relative;
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem;
+            color: var(--color-text-main);
+            /* Glassmorphism */
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--color-primary-dark);
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .switch-btn {
+            color: var(--color-primary-dark);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: none;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+
+    <div class="login-container">
+
+        <div class="glass-card auth-card" id="login-card">
+            <div class="logo-area">
+                <h1 class="logo-text">Vastréya</h1>
+                <p data-i18n="subtitle">The Premium Textile Marketplace</p>
+                <button id="lang-toggle" class="btn-outline"
+                    style="padding: 0.2rem 0.5rem; font-size: 0.8rem; margin-top: 10px;">
+                    <span id="lang-toggle-text">हिन्दी</span>
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <h2 style="margin-bottom: 1.5rem;" data-i18n="loginTitle">Login to your account</h2>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="usernamePlaceholder">Username</label>
+                    <input type="text" class="form-input" required data-i18n="usernamePlaceholder"
+                        placeholder="Username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="passwordPlaceholder">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" class="form-input" required data-i18n="passwordPlaceholder"
+                            placeholder="Password">
+                        <button type="button" class="password-toggle" onclick="togglePassword(this)">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="loginBtn">Login</button>
+
+                <div class="switch-auth">
+                    <span data-i18n="newUser">New to Vastréya? Create Account</span>
+                    <br>
+                    <button type="button" class="switch-btn" id="to-signup" data-i18n="createAccount">Create
+                        Account</button>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="hidden">
+                <h2 style="margin-bottom: 1.5rem;" data-i18n="createAccount">Create New Account</h2>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="namePlaceholder">Full Name</label>
+                    <input type="text" class="form-input" required data-i18n="namePlaceholder" placeholder="Full Name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="contactPlaceholder">Mobile Number or Email</label>
+                    <input type="text" class="form-input" required data-i18n="contactPlaceholder"
+                        placeholder="Mobile Number or Email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="passwordPlaceholder">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" class="form-input" required data-i18n="passwordPlaceholder"
+                            placeholder="Password">
+                        <button type="button" class="password-toggle" onclick="togglePassword(this)">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="signupBtn">Sign
+                    Up</button>
+
+                <div class="switch-auth">
+                    <span data-i18n="alreadyUser">Already have an account? Login</span>
+                    <br>
+                    <button type="button" class="switch-btn" id="to-login" data-i18n="loginBtn">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script>
+        // Password Toggle Logic
+        function togglePassword(btn) {
+            const input = btn.previousElementSibling;
+            if (input.type === "password") {
+                input.type = "text";
+                btn.textContent = "🔒"; // Icon when visible (click to lock/hide)
+            } else {
+                input.type = "password";
+                btn.textContent = "👁️"; // Icon when hidden (click to view)
+            }
+        }
+
+        // Local script to handle form toggling specific to this page
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const toSignupBtn = document.getElementById('to-signup');
+        const toLoginBtn = document.getElementById('to-login');
+
+        if (toSignupBtn && loginForm && signupForm) {
+            toSignupBtn.addEventListener('click', () => {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                signupForm.classList.add('fade-in');
+            });
+        }
+
+        if (toLoginBtn && loginForm && signupForm) {
+            toLoginBtn.addEventListener('click', () => {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('fade-in');
+            });
+        }
+
+        // Attach global handlers from main.js if they exist or just rely on main.js event delegation if implemented.
+        // main.js handles forms by IDs 'login-form' and 'signup-form', but we need to ensure the event listeners are attached.
+        // Since main.js runs on DOMContentLoaded and we have the forms here, we might need to verify main.js implementation.
+        // Checking main.js: it attaches correct listeners to 'form'. Wait, looking at main.js content earlier...
+        // Main.js had: document.getElementById('login-form').addEventListener('submit', handleLogin);
+        // So we are good as long as IDs match.
+    </script>
+</body>
+
+</html>

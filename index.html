@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Home</title>
+    <link rel="stylesheet" href="css/style.css?v=2.0">
+    <style>
+        /* Specific Home Styles */
+        header {
+            background-color: var(--color-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .hero {
+            position: relative;
+            padding: 8rem 5%;
+            text-align: center;
+            /* New Background with Dots */
+            background-image: url('assets/hero-bg-dots.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Parallax feel */
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #4a3b22;
+        }
+
+        /* Overlay for text readability on complex backgrounds */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(253, 251, 247, 0.7) 0%, rgba(253, 251, 247, 0.4) 100%);
+            z-index: 1;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary-dark);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3.5rem;
+            color: #5a4a35;
+            max-width: 700px;
+            font-weight: 400;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card-btn {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            width: 220px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Trending Section */
+        .trending {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            display: none;
+            /* Hide placeholder */
+        }
+
+        .product-img-real {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-real {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--color-primary-dark);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+    <header>
+        <div class="logo">Vastréya</div>
+        <nav>
+            <ul class="nav-links">
+                <li><button id="lang-toggle" class="btn-outline" style="padding: 0.5rem 1rem;">
+                        <span id="lang-toggle-text">हिन्दी</span>
+                    </button></li>
+                <!-- Auth button injected by JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero fade-in">
+        <div class="hero-content">
+            <h1 id="hero-title" class="typewriter-text"
+                style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--color-primary-dark);"></h1>
+            <!-- Fallback text removed, handled by JS. Original: Discover the Luxury of Handwoven Textiles -->
+
+            <p id="hero-subtitle" class="fade-in-element" style="font-size: 1.2rem; color: #555; margin-bottom: 2rem;">
+                Trace the journey of your fabric from the loom to your wardrobe.
+            </p>
+
+            <div id="hero-buttons" class="fade-in-element buttons">
+                <button class="btn-primary" onclick="window.location.href='browse.html'" data-i18n="buyerOption">Browse
+                    Collection</button>
+                <button class="btn-outline" onclick="window.location.href='sellers.html'" data-i18n="sellerOption">Our
+                    Sellers</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="trending">
+        <h2 class="section-title">Trending Collections</h2>
+        <div class="product-grid">
+            <div class="glass-card product-card">
+                <img src="assets/product-1.png" alt="Silk Saree" class="product-img-real">
+                <div class="product-info">
+                    <div class="product-title">Banarasi Silk Saree</div>
+                    <div class="product-price">₹ 12,000</div>
+                </div>
+            </div>
+            <div class="glass-card product-card">
+                <img src="assets/product-2.png" alt="Cotton Fabric" class="product-img-real">
+                <!-- Ensure filename matches generated asset if different -->
+                <div class="product-info">
+                    <div class="product-title">Premium Cotton</div>
+                    <div class="product-price">₹ 850 / meter</div>
+                </div>
+            </div>
+            <div class="glass-card product-card">
+                <img src="assets/product-dress.png" alt="Evening Gown" class="product-img-real">
+                <div class="product-info">
+                    <div class="product-title">Golden Evening Gown</div>
+                    <div class="product-price">₹ 25,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Typewriter for Hero Title
+            initTypewriter('hero-title', 'Discover the Luxury of Handwoven Textiles', 'hero-subtitle', () => {
+                const buttons = document.getElementById('hero-buttons');
+                if (buttons) buttons.classList.add('visible');
+            });
+        });
+    </script>
+</body>
+
+</html>

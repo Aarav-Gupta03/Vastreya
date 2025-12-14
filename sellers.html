@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Seller Directory</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: var(--color-bg);
+            background-image: url('assets/hero-bg-dots.png');
+            /* Consistent premium background */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .sellers-container {
+            padding: 8rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Ensures global centering of children */
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            min-height: 100px;
+            /* Prevent layout shift during typing */
+        }
+
+        .typewriter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--color-primary-dark);
+            border-right: 3px solid var(--color-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            opacity: 0;
+            /* Hidden initially */
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+
+        .typewriter-text.typing {
+            opacity: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .seller-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+            opacity: 0;
+            /* Fade in grid later */
+            transition: opacity 1s ease 1s;
+            /* Delay for header */
+        }
+
+        .seller-grid.visible {
+            opacity: 1;
+        }
+
+        .seller-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .seller-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .seller-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--color-primary-light);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .seller-location {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .seller-bio {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--color-text);
+            font-style: italic;
+        }
+
+        .seller-meta {
+            margin-top: auto;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes blinkCursor {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--color-primary)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Vastréya</div>
+        <nav>
+            <ul class="nav-links-browse" style="display: flex; gap: 2rem; list-style: none;">
+                <li><a href="index.html" class="btn-outline" style="border:none;">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="sellers-container">
+        <div class="page-header">
+            <h1 id="typewriter" class="typewriter-text"></h1>
+            <p id="subtitle" class="subtitle">Connect with our network of master artisans and verified merchants.</p>
+        </div>
+
+        <div id="seller-grid" class="seller-grid">
+            <!-- Sellers will be injected here -->
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Typewriter Effect
+        const textToType = "For Sellers & Artisans";
+        const typeWriterElement = document.getElementById('typewriter');
+        const subtitleElement = document.getElementById('subtitle');
+        const gridElement = document.getElementById('seller-grid');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typeWriterElement.classList.add('typing');
+                typeWriterElement.textContent += textToType.charAt(i);
+                i++;
+                // Randomize speed slightly for realism
+                setTimeout(typeWriter, Math.random() * 50 + 50);
+            } else {
+                // Remove cursor blink after finish (optional, but looks cleaner)
+                typeWriterElement.style.borderRight = "none";
+                // Show subtitle
+                subtitleElement.classList.add('visible');
+                // Show grid
+                gridElement.classList.add('visible');
+            }
+        }
+
+        // Fetch Sellers
+        async function fetchSellers() {
+            try {
+                const response = await fetch('http://localhost:3000/sellers');
+                const sellers = await response.json();
+                renderSellers(sellers);
+            } catch (error) {
+                console.error('Error fetching sellers:', error);
+                document.getElementById('seller-grid').innerHTML = '<p class="glass-card" style="padding:2rem;">Unable to load directory.</p>';
+            }
+        }
+
+        function renderSellers(sellers) {
+            const grid = document.getElementById('seller-grid');
+            grid.innerHTML = '';
+
+            sellers.forEach(seller => {
+                const card = document.createElement('div');
+                card.className = 'seller-card'; // removed glass-card here as we defined custom style
+                card.innerHTML = `
+                    <h2 class="seller-name">${seller.name}</h2>
+                    <div class="seller-location">📍 ${seller.address}</div>
+                    <p class="seller-bio">"${seller.bio}"</p>
+                    <div class="seller-meta">
+                        <div class="meta-row" style="margin-bottom:0.5rem; display:flex; justify-content:space-between;">
+                            <span class="meta-label" style="font-weight:bold; color:var(--color-primary);">Craft:</span>
+                            <span>${seller.products}</span>
+                        </div>
+                        <div class="meta-row" style="display:flex; justify-content:space-between;">
+                            <span class="meta-label" style="font-weight:bold; color:var(--color-primary);">Contact:</span>
+                            <span>${seller.contact}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start typing effect after a short delay
+            setTimeout(typeWriter, 500);
+            fetchSellers();
+        });
+    </script>
+</body>
+
+</html>

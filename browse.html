@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Browse Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Browse Page Specifics */
+        .browse-container {
+            padding: 8rem 5%;
+            min-height: 100vh;
+            /* Default Background */
+            background-image: url('assets/hero-bg-dots.png');
+            transition: background-image 1s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Smoother cubic bezier */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Default background (can be overridden by JS) */
+        .browse-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(253, 251, 247, 0.9);
+            /* Slightly higher opacity to ensure text readability over dots */
+            transition: background-color 1s ease;
+            /* Smooth overlay transition */
+            z-index: 0;
+            backdrop-filter: blur(0px);
+            /* Transitionable property for focus effect */
+            transition: all 1s ease;
+        }
+
+        .browse-container.focused::before {
+            backdrop-filter: blur(2px);
+            /* Slight blur when a material is selected to emphasize texture but keep readibility */
+            background: rgba(253, 251, 247, 0.3);
+            /* Lighter overlay */
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 4rem;
+            gap: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.5rem;
+            font-size: 1.3rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            color: var(--color-text-muted);
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary-dark);
+            background: transparent;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            /* Aligns with container border */
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+
+        /* Grid */
+        .browse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            /* Reduced from 280px, switched to auto-fill for better alignment */
+            gap: 2rem;
+            justify-content: center;
+            /* Center the grid */
+        }
+
+        /* Material Card Specifics */
+        .material-card {
+            cursor: pointer;
+            text-align: center;
+            max-width: 300px;
+            /* Prevent excessive stretching */
+            margin: 0 auto;
+            /* Center if single in row */
+            width: 100%;
+        }
+
+        .material-preview {
+            height: 180px;
+            /* Reduced height */
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Source Toggle */
+        .source-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: white;
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-sm);
+            display: none;
+            /* Hidden by default */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .source-info.visible {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Vastréya</div>
+        <nav>
+            <ul class="nav-links-browse" style="display: flex; gap: 2rem; list-style: none;">
+                <li><a href="index.html" class="btn-outline" style="border:none;">Home</a></li>
+                <li><button id="lang-toggle" class="btn-outline" style="padding: 0.5rem 1rem;">
+                        <span id="lang-toggle-text">हिन्दी</span>
+                    </button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="browse-container" id="main-container">
+        <div class="content-wrapper container">
+            <h1 id="browse-title" class="section-title typewriter-text" style="color: var(--color-primary-dark);"></h1>
+
+            <div id="browse-tabs" class="tabs fade-in-element">
+                <button class="tab-btn active" onclick="switchTab('readymade')" id="tab-readymade">Readymade
+                    Products</button>
+                <button class="tab-btn" onclick="switchTab('raw')" id="tab-raw">Premium Raw Materials</button>
+            </div>
+
+            <!-- Readymade Section -->
+            <div id="section-readymade" class="browse-grid fade-in">
+                <!-- Product 1 -->
+                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-dress.png')">
+                    <img src="assets/product-dress.png" alt="Luxury Gown" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title">Golden Evening Gown</div>
+                        <div class="product-price">₹ 25,000</div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-suit.png')">
+                    <img src="assets/product-suit.png" alt="Designer Suit" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title">Italian Wool Suit</div>
+                        <div class="product-price">₹ 32,000</div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-1.png')">
+                    <img src="assets/product-1.png" alt="Silk Saree" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title">Banarasi Silk Saree</div>
+                        <div class="product-price">₹ 12,000</div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-3.png')">
+                    <img src="assets/product-3.png" alt="Scarf" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title">Floral Silk Scarf</div>
+                        <div class="product-price">₹ 1,500</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Raw Materials Section -->
+            <div id="section-raw" class="browse-grid hidden">
+                <!-- Silk -->
+                <div class="glass-card product-card material-card"
+                    onclick="selectMaterial('silk', 'assets/bg-silk.png')">
+                    <div class="material-preview" style="background-image: url('assets/bg-silk.png');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Royal Gold Silk</div>
+                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹
+                            1,200 / meter</div>
+                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
+                            onclick="toggleSource(event, 'source-silk')">Check Source</button>
+                        <div id="source-silk" class="source-info">
+                            <p><strong>Origin:</strong> Varanasi, India</p>
+                            <p><strong>Grade:</strong> Mulberry AA+</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Velvet -->
+                <div class="glass-card product-card material-card"
+                    onclick="selectMaterial('velvet', 'assets/bg-velvet.png')">
+                    <div class="material-preview" style="background-image: url('assets/bg-velvet.png');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Deep Red Velvet</div>
+                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹ 950
+                            / meter</div>
+                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
+                            onclick="toggleSource(event, 'source-velvet')">Check Source</button>
+                        <div id="source-velvet" class="source-info">
+                            <p><strong>Origin:</strong> Kashmir, India</p>
+                            <p><strong>Quality:</strong> Premium Micro-Velvet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linen -->
+                <div class="glass-card product-card material-card"
+                    onclick="selectMaterial('linen', 'assets/bg-linen.png')">
+                    <div class="material-preview" style="background-image: url('assets/bg-linen.png');"></div>
+                    <div class="product-info">
+                        <div class="product-title">Organic Linen Roll</div>
+                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹ 650
+                            / meter</div>
+                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
+                            onclick="toggleSource(event, 'source-linen')">Check Source</button>
+                        <div id="source-linen" class="source-info">
+                            <p><strong>Origin:</strong> Kochi, Kerala</p>
+                            <p><strong>Type:</strong> 100% Organic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function switchTab(tabName) {
+            // Update Buttons
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            const readymadeSec = document.getElementById('section-readymade');
+            const rawSec = document.getElementById('section-raw');
+
+            // Update Sections
+            if (tabName === 'readymade') {
+                readymadeSec.classList.remove('hidden');
+                readymadeSec.classList.add('fade-in');
+                rawSec.classList.add('hidden');
+
+                // Reset background
+                document.getElementById('main-container').style.backgroundImage = 'none';
+                document.getElementById('main-container').classList.remove('focused');
+                document.getElementById('main-container').classList.remove('product-focused');
+                document.querySelector('.browse-container::before').style.background = 'rgba(253, 251, 247, 0.85)';
+            } else {
+                readymadeSec.classList.add('hidden');
+                rawSec.classList.remove('hidden');
+                rawSec.classList.add('fade-in');
+                // Ensure grid layout is preserved (though removal of .hidden usually suffices, explicit check helps)
+            }
+        }
+
+        function selectMaterial(type, bgUrl) {
+            const container = document.getElementById('main-container');
+            const overlay = document.querySelector('.browse-container::before');
+
+            // Set Background
+            container.style.backgroundImage = `url('${bgUrl}')`;
+            container.classList.add('focused'); // Add focused class for backdrop blur effect
+            container.classList.remove('product-focused');
+
+            // Adjust overlay logic controlled by CSS .focused class now mostly, but inline style override needs removal if present or update
+            overlay.style.background = ''; // Clear inline to let CSS take over or set specific
+        }
+
+        function selectProduct(imageUrl) {
+            const container = document.getElementById('main-container');
+            const overlay = document.querySelector('.browse-container::before');
+
+            // Set Background
+            container.style.backgroundImage = `url('${imageUrl}')`;
+            container.classList.remove('focused');
+            container.classList.add('product-focused');
+
+            // Very transparent for products
+            overlay.style.background = 'rgba(253, 251, 247, 0.95)';
+        }
+
+        function toggleSource(event, id) {
+            event.stopPropagation(); // Prevent triggering material select
+            const el = document.getElementById(id);
+            // Close others
+            document.querySelectorAll('.source-info').forEach(div => {
+                if (div.id !== id) div.classList.remove('visible');
+            });
+            el.classList.toggle('visible');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTypewriter('browse-title', 'Browse Collection', null, () => {
+                // Fade in tabs and grid after title types
+                document.getElementById('browse-tabs').classList.add('visible');
+                // Trigger the default tab click or just show it ? The logic is inline currently.
+                // Let's just manually show the first section if not active
+                document.getElementById('section-readymade').classList.add('fade-in');
+            });
+        });
+    </script>
+</body>
+
+</html>
