@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Help & Support</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .help-container {
+            padding: 8rem 5%;
+            min-height: 100vh;
+            background-image: url('assets/hero-bg-dots.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .help-container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(253, 251, 247, 0.85);
+            /* Smooth overlay */
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .help-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Interactive shine effect on hover */
+        .section-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            transition: none;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .section-card:hover::after {
+            left: 150%;
+            transition: 0.7s ease;
+        }
+
+        .section-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary-dark);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .policy-text {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+            max-height: 200px;
+            /* Collapsed by default */
+            overflow-y: auto;
+            padding-right: 1rem;
+            /* Custom Scrollbar for premium feel */
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary) transparent;
+        }
+
+        .policy-text::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .policy-text::-webkit-scrollbar-thumb {
+            background-color: var(--color-primary);
+            border-radius: 10px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--color-primary-dark);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+
+    <header>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+            <a href="recycle.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;"
+                data-i18n="navLoop">The Loop</a>
+            <a href="about.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;"
+                data-i18n="navAbout">About</a>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
+        <nav>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <button class="btn-outline"
+                        style="border:none; font-size: 1.2rem; cursor: pointer; padding: 0.5rem;"
+                        onclick="searchLogic.open()">
+                        🔍
+                    </button>
+                </li>
+                <li>
+                    <a href="cart.html" class="btn-outline"
+                        style="border:none; font-size: 1.2rem; position: relative; padding: 0.5rem;">
+                        🛒 <span id="cart-count-badge"
+                            style="position: absolute; top: 0; right: 0; background: var(--color-primary-dark); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; opacity: 0; transition: opacity 0.3s;">0</span>
+                    </a>
+                </li>
+                <!-- Auth button injected by JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <div class="help-container">
+        <div class="help-content fade-in">
+            <h1 class="page-title" data-i18n="helpTitle">Help Center</h1>
+
+            <!-- Contact Section -->
+            <section id="contact" class="section-card">
+                <h2 data-i18n="helpContact">Contact Us</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);" data-i18n="helpSubtitle">Have
+                    questions or need assistance?
+                    Reach out to our support team.</p>
+                <form class="contact-form"
+                    onsubmit="event.preventDefault(); alert('Message sent! We will get back to you soon.');">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input" placeholder=" " required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder=" " required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-input" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <div style="margin-top: 1rem; margin-bottom: 1rem; font-size: 0.9rem;" data-i18n="helpEmail">Email:
+                        support@vastreya.com</div>
+                    <div style="margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="helpPhone">Phone: +91 9570054900
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </section>
+
+            <!-- Terms of Service -->
+            <section id="terms" class="section-card">
+                <h2 data-i18n="helpTermsTitle">Terms of Service</h2>
+                <div class="policy-text">
+                    <p data-i18n="helpTermsDesc">Welcome to Vastréya. By accessing our website, you agree to these
+                        terms. Please read them
+                        carefully.</p>
+                    <br>
+                    <p><strong>1. Usage</strong><br>You agree to use our platform only for lawful purposes and in a way
+                        that does not infringe the rights of, restrict or inhibit anyone else's use and enjoyment of the
+                        website.</p>
+                    <br>
+                    <p><strong>2. Products</strong><br>We strive to display our products as accurately as possible.
+                        However, due to screen variations, we cannot guarantee that your monitor's display of any color
+                        will be accurate.</p>
+                    <br>
+                    <p><strong>3. Liability</strong><br>Vastréya shall not be liable for any indirect, incidental,
+                        special, consequential or punitive damages, or any loss of profits or revenues.</p>
+                </div>
+            </section>
+
+            <!-- Privacy Policy -->
+            <section id="privacy" class="section-card">
+                <h2 data-i18n="helpPrivacyTitle">Privacy Policy</h2>
+                <div class="policy-text">
+                    <p data-i18n="helpPrivacyDesc">Your privacy is important to us. This policy explains how we collect,
+                        use, and protect your
+                        personal information.</p>
+                    <br>
+                    <p><strong>1. Information Collection</strong><br>We collect information you provide directly to us,
+                        such as when you create an account, make a purchase, or contact us.</p>
+                    <br>
+                    <p><strong>2. Data Usage</strong><br>We use your information to process transactions, provide
+                        customer support, and improve our services.</p>
+                    <br>
+                    <p><strong>3. Security</strong><br>We implement reasonable security measures to protect your
+                        personal information.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+</body>
+
+</html>

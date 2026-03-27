@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-container {
+            padding: 8rem 5%;
+            min-height: 100vh;
+            background-image: url('assets/hero-bg-dots.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cart-container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(253, 251, 247, 0.9);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cart-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-items {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            /* Image, Details, Actions */
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            background-color: #f0f0f0;
+        }
+
+        .cart-item-details h3 {
+            font-size: 1.2rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .qty-btn {
+            background: white;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .remove-btn {
+            color: #d9534f;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-decoration: underline;
+        }
+
+        /* Order Summary */
+        .cart-summary {
+            background: rgba(255, 255, 255, 0.85);
+            /* Slightly more opaque */
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            align-self: start;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--color-primary-dark);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem;
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--color-primary-dark);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+
+    <header>
+        <!-- Language Toggle on Left -->
+        <div style="position: absolute; left: 5%; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+        </div>
+
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
+
+        <!-- Nav on Right -->
+        <!-- Nav on Right -->
+        <nav>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <button class="btn-outline"
+                        style="border:none; font-size: 1.2rem; cursor: pointer; padding: 0.5rem;"
+                        onclick="searchLogic.open()">
+                        🔍
+                    </button>
+                </li>
+                <!-- Other links removed, Auth button injected by JS here -->
+            </ul>
+        </nav>
+    </header>
+
+    <div class="cart-container">
+        <h1 class="page-title" data-i18n="cartTitle">Your Cart</h1>
+
+        <div class="cart-content fade-in">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cart-grid">
+                <!-- Injected via JS -->
+                <div class="empty-cart">
+                    <h2 data-i18n="cartEmpty">Your cart is empty</h2>
+                    <p style="margin: 1rem 0;" data-i18n="cartDesc">Discover premium hosiery and comfort.</p>
+                    <a href="browse.html" class="btn-primary" data-i18n="buyerOption">Browse Collection</a>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="cart-summary" id="cart-summary-section">
+                <h2 style="margin-bottom: 1.5rem;" data-i18n="orderSummaryTitle">Order Summary</h2>
+                <div class="summary-row">
+                    <span data-i18n="subtotalTitle">Subtotal</span>
+                    <span id="subtotal-price">₹ 0</span>
+                </div>
+                <!-- Shipping could be calculated later -->
+                <div class="summary-row summary-total">
+                    <span data-i18n="cartTotalTitle">Total</span>
+                    <span id="total-price">₹ 0</span>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1.5rem;"
+                    onclick="window.location.href='checkout.html'" data-i18n="cartCheckoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>

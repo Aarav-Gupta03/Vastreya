@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-wrapper {
+            padding: 7rem 5% 4rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Express Checkout */
+        .express-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .express-btn {
+            flex: 1;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            color: var(--color-text-main);
+        }
+
+        .express-btn:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .express-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Accordion Steps */
+        .accordion-step {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .accordion-step.active {
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            gap: 1rem;
+            user-select: none;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-step.active .step-number {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .accordion-step.completed .step-number {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .accordion-step.completed .step-number::after {
+            content: '✓';
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+            flex: 1;
+        }
+
+        .accordion-step.active .step-title {
+            color: var(--color-primary-dark);
+        }
+
+        .step-chevron {
+            transition: transform 0.3s ease;
+            color: var(--color-text-muted);
+        }
+
+        .accordion-step.active .step-chevron {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-step.active .accordion-body {
+            max-height: 600px;
+        }
+
+        .accordion-inner {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* Checkout Form */
+        .co-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .co-form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .co-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .co-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #e0e0e0;
+            border-radius: var(--radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        .co-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+        }
+
+        .co-continue-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+        }
+
+        .co-continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Delivery Options */
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border: 1.5px solid #e0e0e0;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            gap: 1rem;
+        }
+
+        .delivery-option:hover,
+        .delivery-option.selected {
+            border-color: var(--color-primary);
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .delivery-option input[type="radio"] {
+            accent-color: var(--color-primary-dark);
+            width: 18px;
+            height: 18px;
+        }
+
+        .delivery-label {
+            flex: 1;
+        }
+
+        .delivery-label strong {
+            display: block;
+        }
+
+        .delivery-label span {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+        }
+
+        .delivery-price {
+            font-weight: 700;
+            color: var(--color-primary-dark);
+        }
+
+        /* Sticky Summary */
+        .checkout-summary {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+            align-self: start;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            align-items: center;
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .summary-item-details {
+            flex: 1;
+        }
+
+        .summary-item-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .summary-item-details span {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        .summary-item-price {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.08);
+            margin: 1rem 0;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-line.total {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-primary-dark);
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Complete Purchase Button */
+        .purchase-area {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .purchase-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .purchase-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        .shield-glow {
+            display: inline-block;
+            animation: shieldPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 2px rgba(76, 175, 80, 0.3));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 8px rgba(76, 175, 80, 0.7));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+    <header>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
+        <nav>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <a href="cart.html" class="btn-outline"
+                        style="border:none; font-size: 1.2rem; position: relative; padding: 0.5rem;">
+                        🛒 <span id="cart-count-badge"
+                            style="position: absolute; top: 0; right: 0; background: var(--color-primary-dark); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; opacity: 0; transition: opacity 0.3s;">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="checkout-wrapper">
+        <div class="checkout-layout">
+            <!-- Left: Form Column -->
+            <div class="checkout-form-col">
+
+                <!-- Express Checkout -->
+                <div class="express-bar">
+                    <button class="express-btn" onclick="alert('Apple Pay integration placeholder')">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                        </svg>
+                        <span data-i18n="coApplePay">Apple Pay</span>
+                    </button>
+                    <button class="express-btn" onclick="alert('Google Pay integration placeholder')">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                        </svg>
+                        <span data-i18n="coGooglePay">Google Pay</span>
+                    </button>
+                </div>
+
+                <div class="divider" data-i18n="coOrPayWith">or pay with card</div>
+
+                <!-- Step 1: Shipping -->
+                <div class="accordion-step active" id="step-shipping">
+                    <div class="accordion-header" onclick="openStep('shipping')">
+                        <div class="step-number">1</div>
+                        <div class="step-title" data-i18n="coShipping">Shipping Address</div>
+                        <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <div class="co-form-row full">
+                                <div>
+                                    <label class="co-label" data-i18n="coFullName">Full Name</label>
+                                    <input type="text" class="co-input" id="co-name" placeholder=" ">
+                                </div>
+                            </div>
+                            <div class="co-form-row full">
+                                <div>
+                                    <label class="co-label" data-i18n="coAddress">Address</label>
+                                    <input type="text" class="co-input" id="co-address" placeholder=" ">
+                                </div>
+                            </div>
+                            <div class="co-form-row">
+                                <div>
+                                    <label class="co-label" data-i18n="coCity">City</label>
+                                    <input type="text" class="co-input" id="co-city" placeholder=" ">
+                                </div>
+                                <div>
+                                    <label class="co-label" data-i18n="coState">State</label>
+                                    <input type="text" class="co-input" id="co-state" placeholder=" ">
+                                </div>
+                            </div>
+                            <div class="co-form-row">
+                                <div>
+                                    <label class="co-label" data-i18n="coPincode">Pincode</label>
+                                    <input type="text" class="co-input" id="co-pin" placeholder=" ">
+                                </div>
+                                <div>
+                                    <label class="co-label" data-i18n="coPhone">Phone</label>
+                                    <input type="tel" class="co-input" id="co-phone" placeholder=" ">
+                                </div>
+                            </div>
+                            <button class="co-continue-btn" onclick="completeStep('shipping')"
+                                data-i18n="coContinue">Continue</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Delivery -->
+                <div class="accordion-step" id="step-delivery">
+                    <div class="accordion-header" onclick="openStep('delivery')">
+                        <div class="step-number">2</div>
+                        <div class="step-title" data-i18n="coDelivery">Delivery Method</div>
+                        <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <label class="delivery-option selected" onclick="selectDelivery(this)">
+                                <input type="radio" name="delivery" value="standard" checked>
+                                <div class="delivery-label">
+                                    <strong data-i18n="coStandard">Standard Delivery</strong>
+                                    <span data-i18n="coStandardDesc">5-7 business days</span>
+                                </div>
+                                <div class="delivery-price" data-i18n="coFree">FREE</div>
+                            </label>
+                            <label class="delivery-option" onclick="selectDelivery(this)">
+                                <input type="radio" name="delivery" value="express">
+                                <div class="delivery-label">
+                                    <strong data-i18n="coExpress">Express Delivery</strong>
+                                    <span data-i18n="coExpressDesc">1-2 business days</span>
+                                </div>
+                                <div class="delivery-price">₹ 199</div>
+                            </label>
+                            <button class="co-continue-btn" onclick="completeStep('delivery')"
+                                data-i18n="coContinue">Continue</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div class="accordion-step" id="step-payment">
+                    <div class="accordion-header" onclick="openStep('payment')">
+                        <div class="step-number">3</div>
+                        <div class="step-title" data-i18n="coPayment">Payment</div>
+                        <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-inner">
+                            <div class="co-form-row full">
+                                <div>
+                                    <label class="co-label" data-i18n="coCardNum">Card Number</label>
+                                    <input type="text" class="co-input" id="co-card" placeholder=" " maxlength="19">
+                                </div>
+                            </div>
+                            <div class="co-form-row">
+                                <div>
+                                    <label class="co-label" data-i18n="coExpiry">Expiry</label>
+                                    <input type="text" class="co-input" id="co-expiry" placeholder="MM / YY"
+                                        maxlength="7">
+                                </div>
+                                <div>
+                                    <label class="co-label">CVV</label>
+                                    <input type="password" class="co-input" id="co-cvv" placeholder="•••" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="co-form-row full">
+                                <div>
+                                    <label class="co-label" data-i18n="coNameOnCard">Name on Card</label>
+                                    <input type="text" class="co-input" id="co-cardname" placeholder=" ">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Sticky Summary -->
+            <div class="checkout-summary" id="checkout-summary">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;" data-i18n="orderSummaryTitle">Order Summary</h2>
+
+                <div id="summary-items">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-line">
+                    <span data-i18n="subtotalTitle">Subtotal</span>
+                    <span id="co-subtotal">₹ 0</span>
+                </div>
+                <div class="summary-line">
+                    <span data-i18n="coTax">GST (18%)</span>
+                    <span id="co-tax">₹ 0</span>
+                </div>
+                <div class="summary-line">
+                    <span data-i18n="coShippingCost">Shipping</span>
+                    <span id="co-shipping-cost" data-i18n="coFree">FREE</span>
+                </div>
+                <div class="summary-line total">
+                    <span data-i18n="cartTotalTitle">Total</span>
+                    <span id="co-total">₹ 0</span>
+                </div>
+
+                <div class="purchase-area">
+                    <button class="purchase-btn" onclick="completePurchase()" data-i18n="coCompletePurchase">Complete
+                        Purchase</button>
+                    <div class="secure-badge">
+                        <span class="shield-glow">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4CAF50"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </span>
+                        <span data-i18n="coSecure">Verified Secure Checkout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script>
+        // Accordion Logic
+        const steps = ['shipping', 'delivery', 'payment'];
+        const completedSteps = new Set();
+
+        function openStep(name) {
+            steps.forEach(s => {
+                const el = document.getElementById('step-' + s);
+                if (s === name) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function completeStep(name) {
+            completedSteps.add(name);
+            const el = document.getElementById('step-' + name);
+            el.classList.remove('active');
+            el.classList.add('completed');
+
+            // Overwrite number with checkmark
+            const numEl = el.querySelector('.step-number');
+            numEl.textContent = '';
+
+            const idx = steps.indexOf(name);
+            if (idx < steps.length - 1) {
+                openStep(steps[idx + 1]);
+            }
+        }
+
+        function selectDelivery(el) {
+            document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            el.querySelector('input[type="radio"]').checked = true;
+            recalcSummary();
+        }
+
+        // Summary Population
+        function populateSummary() {
+            const cart = JSON.parse(localStorage.getItem('vastreya_cart')) || [];
+            const container = document.getElementById('summary-items');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--color-text-muted); text-align: center; padding: 1rem;">Cart is empty</p>';
+            }
+
+            cart.forEach(item => {
+                const price = typeof item.price === 'number' ? item.price : parseInt(String(item.price).replace(/[^0-9]/g, '')) || 0;
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="summary-item-img">
+                    <div class="summary-item-details">
+                        <h4>${item.name}</h4>
+                        <span>Qty: ${item.quantity}</span>
+                    </div>
+                    <div class="summary-item-price">₹ ${(price * item.quantity).toLocaleString('en-IN')}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            recalcSummary();
+        }
+
+        function recalcSummary() {
+            const cart = JSON.parse(localStorage.getItem('vastreya_cart')) || [];
+            let subtotal = 0;
+            cart.forEach(item => {
+                const price = typeof item.price === 'number' ? item.price : parseInt(String(item.price).replace(/[^0-9]/g, '')) || 0;
+                subtotal += price * item.quantity;
+            });
+
+            const expressRadio = document.querySelector('input[name="delivery"][value="express"]');
+            const shippingCost = expressRadio && expressRadio.checked ? 199 : 0;
+            const tax = Math.round(subtotal * 0.18);
+            const total = subtotal + tax + shippingCost;
+
+            document.getElementById('co-subtotal').textContent = `₹ ${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('co-tax').textContent = `₹ ${tax.toLocaleString('en-IN')}`;
+
+            const shippingEl = document.getElementById('co-shipping-cost');
+            if (shippingCost > 0) {
+                shippingEl.textContent = `₹ ${shippingCost.toLocaleString('en-IN')}`;
+                shippingEl.removeAttribute('data-i18n');
+            } else {
+                shippingEl.textContent = 'FREE';
+                shippingEl.setAttribute('data-i18n', 'coFree');
+            }
+
+            document.getElementById('co-total').textContent = `₹ ${total.toLocaleString('en-IN')}`;
+        }
+
+        function completePurchase() {
+            // Save order info for success page
+            const cart = JSON.parse(localStorage.getItem('vastreya_cart')) || [];
+            if (cart.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+
+            const orderId = 'VY-' + Date.now().toString(36).toUpperCase();
+            localStorage.setItem('vastreya_last_order', JSON.stringify({
+                id: orderId,
+                items: cart,
+                date: new Date().toISOString()
+            }));
+
+            // Clear the cart
+            localStorage.removeItem('vastreya_cart');
+
+            // Navigate to success
+            window.location.href = 'success.html';
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            populateSummary();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - Order Confirmed</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-wrapper {
+            min-height: 100vh;
+            padding-top: 6rem;
+        }
+
+        /* Hero Confirmation */
+        .confirm-hero {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .confirm-hero h1 {
+            font-size: 3rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+            animation: fadeSlideUp 0.8s ease-out both;
+        }
+
+        .order-id {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            animation: fadeSlideUp 0.8s ease-out 0.2s both;
+        }
+
+        .confirm-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            animation: fadeSlideUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Digital Wardrobe */
+        .wardrobe-section {
+            max-width: 700px;
+            margin: 3rem auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeSlideUp 1s ease-out 0.6s both;
+        }
+
+        .wardrobe-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+        }
+
+        /* SVG Wardrobe Drawer */
+        .wardrobe-frame {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wardrobe-svg {
+            width: 320px;
+            height: 360px;
+        }
+
+        /* Drawer door animation */
+        .drawer-left {
+            transform-origin: left center;
+            animation: openLeft 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s both;
+        }
+
+        .drawer-right {
+            transform-origin: right center;
+            animation: openRight 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1s both;
+        }
+
+        @keyframes openLeft {
+            from {
+                transform: perspective(800px) rotateY(0deg);
+            }
+
+            to {
+                transform: perspective(800px) rotateY(-110deg);
+            }
+        }
+
+        @keyframes openRight {
+            from {
+                transform: perspective(800px) rotateY(0deg);
+            }
+
+            to {
+                transform: perspective(800px) rotateY(110deg);
+            }
+        }
+
+        /* Floating product */
+        .floating-product {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            animation: floatIntoDrawer 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.8s both;
+            z-index: 5;
+        }
+
+        @keyframes floatIntoDrawer {
+            0% {
+                bottom: -80px;
+                opacity: 0;
+                transform: translateX(-50%) scale(0.6);
+            }
+
+            40% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.05);
+            }
+
+            70% {
+                transform: translateX(-50%) scale(0.98) translateY(-10px);
+            }
+
+            100% {
+                bottom: 100px;
+                opacity: 1;
+                transform: translateX(-50%) scale(1) translateY(0);
+            }
+        }
+
+        /* Pulsing Glow under product */
+        .product-glow {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(212, 175, 55, 0.25), transparent);
+            animation: glowPulse 2s ease-in-out 2.5s infinite;
+            z-index: 3;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        /* Styling Guide */
+        .style-section {
+            max-width: 1000px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .style-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-primary-dark);
+        }
+
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .confirm-hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .lookbook-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .lookbook-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .lookbook-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .lookbook-label {
+            padding: 1.25rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--color-text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Longevity Card */
+        .longevity-section {
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .longevity-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(253, 251, 247, 0.95));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .longevity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .longevity-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .longevity-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-primary-dark);
+        }
+
+        .longevity-card p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 3rem 2rem 5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section .btn-primary {
+            padding: 1rem 3rem;
+        }
+
+        /* Order items strip */
+        .order-items-strip {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeSlideUp 0.8s ease-out 0.5s both;
+        }
+
+        .order-strip-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            padding: 0.5rem 1rem 0.5rem 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .order-strip-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .order-strip-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .order-strip-qty {
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+
+    <header>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
+        <nav>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <a href="browse.html" class="btn-outline"
+                        style="border:none; font-size: 0.95rem; padding: 0.5rem 1rem;" data-i18n="buyerOption">Browse
+                        Collection</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="success-wrapper">
+
+        <!-- Hero / Confirmation -->
+        <section class="confirm-hero">
+            <h1 data-i18n="successTitle">Your Order is Confirmed</h1>
+            <div class="order-id" id="order-id-display">Order #VY-XXXXX</div>
+            <p class="confirm-subtitle" data-i18n="successSubtitle">Thank you for choosing Vastréya. Your premium
+                hosiery
+                is on its way.</p>
+
+            <!-- Order Items Strip -->
+            <div class="order-items-strip" id="order-items-strip">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Digital Wardrobe Animation -->
+        <section class="wardrobe-section">
+            <div class="wardrobe-container">
+                <!-- SVG Wardrobe -->
+                <div class="wardrobe-frame">
+                    <svg class="wardrobe-svg" viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Wardrobe back panel -->
+                        <rect x="30" y="10" width="260" height="340" rx="8" fill="#F5F0E8"
+                            stroke="#D4AF37" stroke-width="1.5" />
+
+                        <!-- Interior shelf lines -->
+                        <line x1="45" y1="120" x2="275" y2="120" stroke="#E0D5C4" stroke-width="1" />
+                        <line x1="45" y1="230" x2="275" y2="230" stroke="#E0D5C4" stroke-width="1" />
+
+                        <!-- Hanger rod -->
+                        <line x1="80" y1="60" x2="240" y2="60" stroke="#B5952F" stroke-width="2.5"
+                            stroke-linecap="round" />
+
+                        <!-- Hangers -->
+                        <path d="M120 60 L120 50 Q120 40 130 40 L150 40 Q160 40 160 50 L160 60" stroke="#999"
+                            stroke-width="1.5" fill="none" />
+                        <path d="M170 60 L170 50 Q170 40 180 40 L200 40 Q210 40 210 50 L210 60" stroke="#999"
+                            stroke-width="1.5" fill="none" />
+
+                        <!-- Left Door -->
+                        <g class="drawer-left">
+                            <rect x="30" y="10" width="130" height="340" rx="8" fill="#FDFBF7"
+                                stroke="#D4AF37" stroke-width="1.5" />
+                            <circle cx="145" cy="180" r="6" fill="none" stroke="#B5952F" stroke-width="1.5" />
+                        </g>
+
+                        <!-- Right Door -->
+                        <g class="drawer-right">
+                            <rect x="160" y="10" width="130" height="340" rx="8" fill="#FDFBF7"
+                                stroke="#D4AF37" stroke-width="1.5" />
+                            <circle cx="175" cy="180" r="6" fill="none" stroke="#B5952F" stroke-width="1.5" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Floating Product Image -->
+                <img id="wardrobe-product-img" class="floating-product" src="assets/product-1.png"
+                    alt="Your Purchase">
+
+                <!-- Gold glow -->
+                <div class="product-glow"></div>
+            </div>
+        </section>
+
+        <!-- How to Style Guide -->
+        <section class="style-section">
+            <h2 data-i18n="successStyleTitle">How to Style</h2>
+            <div class="lookbook-grid">
+                <div class="lookbook-card">
+                    <img src="assets/lookbook-sheer.png" alt="Sheer Look" class="lookbook-img">
+                    <div class="lookbook-label" data-i18n="successLookSheer">The Sheer Elegance</div>
+                </div>
+                <div class="lookbook-card">
+                    <img src="assets/lookbook-opaque.png" alt="Opaque Look" class="lookbook-img">
+                    <div class="lookbook-label" data-i18n="successLookOpaque">The Opaque Classic</div>
+                </div>
+                <div class="lookbook-card">
+                    <img src="assets/lookbook-casual.png" alt="Casual Look" class="lookbook-img">
+                    <div class="lookbook-label" data-i18n="successLookCasual">The Casual Luxe</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Longevity Card -->
+        <section class="longevity-section">
+            <div class="longevity-card">
+                <div class="longevity-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3 data-i18n="successLongevityTitle">The 5-Year Tights Secret</h3>
+                <p data-i18n="successLongevityDesc">Premium hosiery can last years with proper care. Discover our
+                    expert guide on washing, storing, and extending the life of your pieces.</p>
+                <a href="help.html#terms" class="btn-primary"
+                    style="font-size: 0.9rem; padding: 0.7rem 2rem;" data-i18n="successCareGuide">Read the Care
+                    Guide</a>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <a href="browse.html" class="btn-primary" data-i18n="successContinue">Continue Shopping</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content" style="text-align: center;">
+            <div class="footer-logo">Vastréya</div>
+            <p data-i18n="footerTagline">Premium Textile Marketplace. Elevating every day.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const order = JSON.parse(localStorage.getItem('vastreya_last_order'));
+
+            if (order) {
+                // Display order ID
+                document.getElementById('order-id-display').textContent = `Order #${order.id}`;
+
+                // Populate order items strip
+                const strip = document.getElementById('order-items-strip');
+                if (order.items && order.items.length > 0) {
+                    order.items.forEach(item => {
+                        const pill = document.createElement('div');
+                        pill.className = 'order-strip-item';
+                        pill.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="order-strip-img">
+                            <span class="order-strip-name">${item.name}</span>
+                            <span class="order-strip-qty">× ${item.quantity}</span>
+                        `;
+                        strip.appendChild(pill);
+                    });
+
+                    // Set the first product image as the floating wardrobe item
+                    const wardrobeImg = document.getElementById('wardrobe-product-img');
+                    if (wardrobeImg && order.items[0].image) {
+                        wardrobeImg.src = order.items[0].image;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -8,23 +8,9 @@
     <link rel="stylesheet" href="css/style.css?v=2.0">
     <style>
         /* Specific Home Styles */
-        header {
-            background-color: var(--color-bg);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--color-primary-dark);
-        }
+
+
 
         .nav-links {
             display: flex;
@@ -36,30 +22,13 @@
             position: relative;
             padding: 8rem 5%;
             text-align: center;
-            /* New Background with Dots */
-            background-image: url('assets/hero-bg-dots.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            /* Parallax feel */
+            background: transparent;
             min-height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: #4a3b22;
-        }
-
-        /* Overlay for text readability on complex backgrounds */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, rgba(253, 251, 247, 0.7) 0%, rgba(253, 251, 247, 0.4) 100%);
-            z-index: 1;
         }
 
         .hero>* {
@@ -188,12 +157,31 @@
         style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
 
     <header>
-        <div class="logo">Vastréya</div>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+            <a href="help.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" data-i18n="navHelp">Help</a>
+            <a href="recycle.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" data-i18n="navLoop">The Loop</a>
+            <a href="about.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" data-i18n="navAbout">About</a>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
         <nav>
-            <ul class="nav-links">
-                <li><button id="lang-toggle" class="btn-outline" style="padding: 0.5rem 1rem;">
-                        <span id="lang-toggle-text">हिन्दी</span>
-                    </button></li>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <button class="btn-outline"
+                        style="border:none; font-size: 1.2rem; cursor: pointer; padding: 0.5rem;"
+                        onclick="searchLogic.open()">
+                        🔍
+                    </button>
+                </li>
+                <li>
+                    <a href="cart.html" class="btn-outline"
+                        style="border:none; font-size: 1.2rem; position: relative; padding: 0.5rem;">
+                        🛒 <span id="cart-count-badge"
+                            style="position: absolute; top: 0; right: 0; background: var(--color-primary-dark); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; opacity: 0; transition: opacity 0.3s;">0</span>
+                    </a>
+                </li>
                 <!-- Auth button injected by JS -->
             </ul>
         </nav>
@@ -203,45 +191,54 @@
         <div class="hero-content">
             <h1 id="hero-title" class="typewriter-text"
                 style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--color-primary-dark);"></h1>
-            <!-- Fallback text removed, handled by JS. Original: Discover the Luxury of Handwoven Textiles -->
+            <!-- Fallback text removed, handled by JS. -->
 
-            <p id="hero-subtitle" class="fade-in-element" style="font-size: 1.2rem; color: #555; margin-bottom: 2rem;">
-                Trace the journey of your fabric from the loom to your wardrobe.
+            <p id="hero-subtitle" class="fade-in-element" style="font-size: 1.2rem; color: #555; margin-bottom: 2rem;" data-i18n="heroSubtitleText">
+                From softness to style, from luxury to design. Find everything in one go.
             </p>
 
             <div id="hero-buttons" class="fade-in-element buttons">
-                <button class="btn-primary" onclick="window.location.href='browse.html'" data-i18n="buyerOption">Browse
+                <button class="btn-primary nav-btn" data-href="browse.html" data-i18n="buyerOption">Browse
                     Collection</button>
-                <button class="btn-outline" onclick="window.location.href='sellers.html'" data-i18n="sellerOption">Our
-                    Sellers</button>
             </div>
         </div>
     </section>
 
-    <!-- Trending Section -->
     <section class="trending">
-        <h2 class="section-title">Trending Collections</h2>
+        <h2 class="section-title" data-i18n="trending">Trending Collections</h2>
         <div class="product-grid">
             <div class="glass-card product-card">
-                <img src="assets/product-1.png" alt="Silk Saree" class="product-img-real">
+                <img src="assets/product-1.png" alt="Women's Stockings" class="product-img-real">
                 <div class="product-info">
-                    <div class="product-title">Banarasi Silk Saree</div>
-                    <div class="product-price">₹ 12,000</div>
+                    <div class="product-title" data-i18n="prodStockings">Premium Stockings</div>
+                    <div class="product-price" data-i18n="prodPStockings">₹ 1,200</div>
+                    <button class="btn-primary" data-i18n="addToCart" 
+                        style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                        onclick="event.preventDefault(); event.stopPropagation(); addToCart({id: 'stockings-1', name: 'Premium Stockings', price: 1200, image: 'assets/product-1.png'})">Add
+                        to Cart</button>
                 </div>
             </div>
             <div class="glass-card product-card">
-                <img src="assets/product-2.png" alt="Cotton Fabric" class="product-img-real">
+                <img src="assets/product-2.png" alt="Kids' Cotton Socks" class="product-img-real">
                 <!-- Ensure filename matches generated asset if different -->
                 <div class="product-info">
-                    <div class="product-title">Premium Cotton</div>
-                    <div class="product-price">₹ 850 / meter</div>
+                    <div class="product-title" data-i18n="prodKidsSocks">Kids Cotton Socks</div>
+                    <div class="product-price" data-i18n="prodPKidsSocks">₹ 300 / pair</div>
+                    <button class="btn-primary" data-i18n="addToCart"
+                        style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                        onclick="event.preventDefault(); event.stopPropagation(); addToCart({id: 'kidsocks-1', name: 'Kids Cotton Socks', price: 300, image: 'assets/product-2.png'})">Add
+                        to Cart</button>
                 </div>
             </div>
             <div class="glass-card product-card">
-                <img src="assets/product-dress.png" alt="Evening Gown" class="product-img-real">
+                <img src="assets/product-dress.png" alt="Winter Leggings" class="product-img-real">
                 <div class="product-info">
-                    <div class="product-title">Golden Evening Gown</div>
-                    <div class="product-price">₹ 25,000</div>
+                    <div class="product-title" data-i18n="prodLeggings">Winter Leggings</div>
+                    <div class="product-price" data-i18n="prodPLeggings">₹ 1,500</div>
+                    <button class="btn-primary" data-i18n="addToCart"
+                        style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                        onclick="event.preventDefault(); event.stopPropagation(); addToCart({id: 'leggings-1', name: 'Winter Leggings', price: 1500, image: 'assets/product-dress.png'})">Add
+                        to Cart</button>
                 </div>
             </div>
         </div>
@@ -251,8 +248,10 @@
     <script src="js/bg-animation.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Need to get the dynamic text based on currentLang at load time
+            const localLang = localStorage.getItem('vastreya_lang') || 'en';
             // Initialize Typewriter for Hero Title
-            initTypewriter('hero-title', 'Discover the Luxury of Handwoven Textiles', 'hero-subtitle', () => {
+            initTypewriter('hero-title', translations[localLang]['heroTitleText'], 'hero-subtitle', () => {
                 const buttons = document.getElementById('hero-buttons');
                 if (buttons) buttons.classList.add('visible');
             });

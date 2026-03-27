@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Loop | Vastréya Hosiery Recycling</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Scoped Variables for Earth & Skin Palette */
+        :root {
+            --color-earth-beige: #F4EBE3;
+            --color-earth-sage: #B4C5B1;
+            --color-earth-charcoal: #333333;
+            --color-earth-light-charcoal: #4A4A4A;
+        }
+
+        body {
+            background-color: var(--color-bg-light);
+            color: var(--color-earth-charcoal);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-earth-charcoal);
+        }
+
+        p, span, div, li, a, button {
+            font-family: var(--font-body);
+        }
+
+        /* Hero Section Split Screen */
+        .loop-hero {
+            display: flex;
+            min-height: 90vh;
+            background: var(--color-earth-beige);
+            padding-top: 80px; /* Offset for fixed navbar */
+        }
+
+        .loop-hero-content {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .loop-hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--color-earth-charcoal);
+        }
+
+        .loop-hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-earth-light-charcoal);
+            margin-bottom: 3rem;
+        }
+
+        .loop-hero-img-container {
+            flex: 1;
+            position: relative;
+            background: var(--color-earth-sage);
+        }
+
+        .loop-hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Make split screen stack vertically on mobile */
+        @media (max-width: 768px) {
+            .loop-hero {
+                flex-direction: column;
+            }
+            .loop-hero-content {
+                padding: 2rem;
+                text-align: center;
+            }
+            .loop-hero-title {
+                font-size: 2.5rem;
+            }
+            .loop-hero-img-container {
+                min-height: 400px;
+            }
+        }
+
+        /* Container for Sections */
+        .loop-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .loop-section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Impact Section */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(180, 197, 177, 0.5); /* light sage border */
+            padding: 3rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            color: var(--color-earth-sage);
+            margin-bottom: 1rem;
+        }
+
+        .impact-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 3-Step Process */
+        .process-bg {
+            background: var(--color-earth-sage);
+            color: var(--color-earth-charcoal);
+        }
+
+        .process-title {
+            color: var(--color-earth-charcoal);
+        }
+
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Connecting line for desktop */
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: rgba(51, 51, 51, 0.2);
+            z-index: 1;
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 1rem;
+        }
+
+        .process-icon-wrap {
+            width: 80px;
+            height: 80px;
+            background: var(--color-earth-beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            border: 2px solid var(--color-earth-charcoal);
+        }
+
+        .process-icon {
+            width: 32px;
+            height: 32px;
+            stroke: var(--color-earth-charcoal);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .process-num {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .process-timeline {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .process-timeline::before {
+                display: none;
+            }
+        }
+
+        /* Interactive Calculator */
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-top: 6px solid var(--color-earth-sage);
+        }
+
+        .calc-input-wrap {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .calc-input {
+            width: 100px;
+            padding: 0.8rem;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid var(--color-earth-beige);
+            border-radius: var(--radius-sm);
+            outline: none;
+        }
+        
+        .calc-input:focus {
+            border-color: var(--color-earth-sage);
+        }
+
+        .calc-result {
+            background: var(--color-earth-beige);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+
+        .calc-result-num {
+            font-size: 2.5rem;
+            color: var(--color-earth-charcoal);
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-bg {
+            background: var(--color-earth-beige);
+        }
+
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 1.5rem 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--color-earth-charcoal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-content-inner {
+            padding-bottom: 1.5rem;
+            color: var(--color-earth-light-charcoal);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Override specific button colors for this page */
+        .btn-earth {
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-medium);
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            background: var(--color-earth-charcoal);
+            color: white;
+            border: 2px solid var(--color-earth-charcoal);
+        }
+        
+        .btn-earth:hover {
+            background: transparent;
+            color: var(--color-earth-charcoal);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar (Mirrors main site accurately) -->
+    <header>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; border-color: var(--color-earth-charcoal); color: var(--color-earth-charcoal);">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+            <a href="help.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; border-color: var(--color-earth-charcoal); color: var(--color-earth-charcoal);" data-i18n="navHelp">Help</a>
+            <a href="recycle.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: var(--color-earth-charcoal); color: white; border-color: var(--color-earth-charcoal);" data-i18n="navLoop">The Loop</a>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none; color: var(--color-earth-charcoal);">Vastréya</a>
+        <nav>
+            <ul style="display: flex; gap: 2rem; list-style: none; align-items: center; margin: 0; padding: 0;">
+                <li>
+                    <a href="cart.html" class="btn-outline" style="border:none; border-color: var(--color-earth-charcoal); font-size: 1.2rem; position: relative; padding: 0.5rem; text-decoration: none;">
+                        🛒
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="loop-hero">
+        <div class="loop-hero-content">
+            <h1 class="loop-hero-title" data-i18n="loopHeroTitle">Don't Toss Them. <br>Close the Loop.</h1>
+            <p class="loop-hero-subtitle" data-i18n="loopHeroSub">Give your laddered, stretched, and unwearable hosiery a second life. We transform your old pairs into new, sustainable textiles.</p>
+            <div>
+                <a href="#timeline" class="btn-earth" data-i18n="loopStartBtn">Start Recycling</a>
+            </div>
+        </div>
+        <div class="loop-hero-img-container">
+            <!-- Image placeholder (will be replaced by generated image) -->
+            <img src="assets/loop-hero.png" alt="Recycling Hosiery" class="loop-hero-img" id="loop-hero-img" data-i18n-img="loopHeroImgSrc">
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="loop-section">
+        <h2 class="loop-section-title" data-i18n="loopImpactTitle">Sustainability by the Numbers</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-number">8,000+</div>
+                <div class="impact-title" data-i18n="loopLandfill">Landfill Waste Prevented</div>
+                <p style="color: var(--color-earth-light-charcoal)" data-i18n="loopLandfillDesc">Pounds of nylon and spandex diverted from global landfills this year.</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">Zero</div>
+                <div class="impact-title" data-i18n="loopMicroplastic">Microplastic Pollution</div>
+                <p style="color: var(--color-earth-light-charcoal)" data-i18n="loopMicroplasticDesc">Safe transformation process ensures zero microplastics enter our oceans.</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">100%</div>
+                <div class="impact-title" data-i18n="loopCircular">Circular Economy</div>
+                <p style="color: var(--color-earth-light-charcoal)" data-i18n="loopCircularDesc">All returned materials are broken down and spun into brand new threads.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3-Step Process -->
+    <section class="loop-section process-bg" id="timeline">
+        <h2 class="loop-section-title process-title" data-i18n="loopHowItWorks">How It Works</h2>
+        <div class="process-timeline">
+            <!-- Step 1 -->
+            <div class="process-step">
+                <div class="process-num" data-i18n="loopStep1">Step 01</div>
+                <div class="process-icon-wrap">
+                    <!-- Recycle Icon (Lucide equivalent) -->
+                    <svg class="process-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                        <line x1="12" y1="22" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <h3 data-i18n="loopGather">Gather Your Snags</h3>
+                <p style="margin-top: 0.5rem;" data-i18n="loopGatherDesc">We accept laddered, torn, or stretched hosiery from any brand. Wash them and box them up.</p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="process-step">
+                <div class="process-num" data-i18n="loopStep2">Step 02</div>
+                <div class="process-icon-wrap">
+                    <!-- Truck Icon -->
+                    <svg class="process-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                </div>
+                <h3 data-i18n="loopPrint">Print Pre-Paid Label</h3>
+                <p style="margin-top: 0.5rem;" data-i18n="loopPrintDesc">Generate a free shipping label below. Drop the box off at your nearest postal location.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step">
+                <div class="process-num" data-i18n="loopStep3">Step 03</div>
+                <div class="process-icon-wrap">
+                    <!-- Ticket Icon -->
+                    <svg class="process-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M4 7V4h16v3c-1.1 0-2 .9-2 2s.9 2 2 2v3H4v-3c1.1 0 2-.9 2-2s-.9-2-2-2z"></path>
+                        <line x1="9" y1="4" x2="9" y2="16"></line>
+                        <line x1="15" y1="4" x2="15" y2="16"></line>
+                    </svg>
+                </div>
+                <h3 data-i18n="loopTicket">Get Your 20% Code</h3>
+                <p style="margin-top: 0.5rem;" data-i18n="loopTicketDesc">Once we scan your return package, a 20% "Thank You" discount code is sent directly to your email.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem;">
+            <button class="btn-earth" onclick="alert('Label Generation Integration Placeholder')" data-i18n="loopGenLabelBtn">Generate Shipping Label</button>
+        </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="loop-section">
+        <div class="calc-container">
+            <h2 style="margin-bottom: 1rem;" data-i18n="loopMeasureTitle">Measure Your Impact</h2>
+            <p data-i18n="loopMeasureSub">Select how many pairs you are recycling today to see your environmental offset.</p>
+            
+            <div class="calc-input-wrap">
+                <label for="pairs-slider" style="font-weight: bold; font-size: 1.2rem;" data-i18n="loopPairsLabel">Pairs:</label>
+                <input type="number" id="pairs-input" class="calc-input" min="1" max="100" value="5">
+            </div>
+            
+            <div class="calc-result">
+                <div class="calc-result-num" id="water-saved">150</div>
+                <div style="text-transform: uppercase; letter-spacing: 1px; font-weight: bold; color: var(--color-earth-sage);" data-i18n="loopWaterSaved">Gallons of Water Saved</div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-earth-light-charcoal);" data-i18n="loopWaterDisclaimer">*On average, recycling 1 pair of sheer tights offsets the equivalent of 30 gallons of water waste.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="loop-section faq-bg" id="faq">
+        <h2 class="loop-section-title" data-i18n="loopFaqTitle">Common Questions</h2>
+        <div class="faq-accordion">
+            
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(this)">
+                    <span data-i18n="loopFaq1Q">Do they have to be Vastréya brand?</span>
+                    <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+                <div class="faq-content">
+                    <div class="faq-content-inner" data-i18n="loopFaq1A">
+                        No! We accept tights, leggings, and socks from any brand. Our goal is to keep materials out of landfills, regardless of where they were originally purchased.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(this)">
+                    <span data-i18n="loopFaq2Q">What condition do they need to be in?</span>
+                    <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+                <div class="faq-content">
+                    <div class="faq-content-inner" data-i18n="loopFaq2A">
+                        They can be heavily laddered, torn, or stretched. However, for hygiene purposes, we require all items to be washed before they are placed in the recycling box.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(this)">
+                    <span data-i18n="loopFaq3Q">How long does shipping take?</span>
+                    <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+                <div class="faq-content">
+                    <div class="faq-content-inner" data-i18n="loopFaq3A">
+                        Standard return shipping typically takes 3-5 business days. Once the carrier scans your package upon drop-off, your 20% discount code will be automatically triggered and emailed to you.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content" style="text-align: center;">
+            <div class="footer-logo">Vastréya</div>
+            <p data-i18n="footerTagline">Premium Textile Marketplace. Elevating every day.</p>
+            <div style="margin-top: 1rem;">
+                <a href="#" style="color: var(--color-bg-light); margin: 0 10px; text-decoration: none;">Instagram</a>
+                <a href="#" style="color: var(--color-bg-light); margin: 0 10px; text-decoration: none;">Twitter</a>
+                <a href="#" style="color: var(--color-bg-light); margin: 0 10px; text-decoration: none;">Pinterest</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Interactive Calculator Logic
+        const pairsInput = document.getElementById('pairs-input');
+        const waterSaved = document.getElementById('water-saved');
+        const waterMultiplier = 30; // Gallons per pair
+
+        pairsInput.addEventListener('input', (e) => {
+            let val = parseInt(e.target.value);
+            if(isNaN(val) || val < 1) val = 0;
+            if(val > 1000) val = 1000; // soft cap
+            
+            // Animate number
+            animateValue(waterSaved, parseInt(waterSaved.innerText), val * waterMultiplier, 300);
+        });
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // FAQ Accordion Logic
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            
+            // Close others (optional)
+            document.querySelectorAll('.faq-item').forEach(el => {
+                if(el !== item && el.classList.contains('active')) {
+                    el.classList.remove('active');
+                }
+            });
+
+            // Toggle current
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

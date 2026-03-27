@@ -78,6 +78,24 @@
             background: transparent;
         }
 
+        .sort-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+            padding-right: 5%;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            font-family: inherit;
+            color: var(--color-text-main);
+            outline: none;
+        }
+
         .tab-btn.active::after {
             content: '';
             position: absolute;
@@ -141,13 +159,30 @@
 <body>
 
     <header>
-        <div class="logo">Vastréya</div>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+            <a href="help.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Help</a>
+            <a href="recycle.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">The Loop</a>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
         <nav>
-            <ul class="nav-links-browse" style="display: flex; gap: 2rem; list-style: none;">
-                <li><a href="index.html" class="btn-outline" style="border:none;">Home</a></li>
-                <li><button id="lang-toggle" class="btn-outline" style="padding: 0.5rem 1rem;">
-                        <span id="lang-toggle-text">हिन्दी</span>
-                    </button></li>
+            <ul class="nav-links-browse" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <button class="btn-outline"
+                        style="border:none; font-size: 1.2rem; cursor: pointer; padding: 0.5rem;"
+                        onclick="searchLogic.open()">
+                        🔍
+                    </button>
+                </li>
+                <li>
+                    <a href="cart.html" class="btn-outline"
+                        style="border:none; font-size: 1.2rem; position: relative; padding: 0.5rem;">
+                        🛒 <span id="cart-count-badge"
+                            style="position: absolute; top: 0; right: 0; background: var(--color-primary-dark); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; opacity: 0; transition: opacity 0.3s;">0</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -157,101 +192,137 @@
             <h1 id="browse-title" class="section-title typewriter-text" style="color: var(--color-primary-dark);"></h1>
 
             <div id="browse-tabs" class="tabs fade-in-element">
-                <button class="tab-btn active" onclick="switchTab('readymade')" id="tab-readymade">Readymade
-                    Products</button>
-                <button class="tab-btn" onclick="switchTab('raw')" id="tab-raw">Premium Raw Materials</button>
+                <button class="tab-btn active" onclick="filterCategory('all')" id="tab-all" data-i18n="catAll">All Products</button>
+                <button class="tab-btn" onclick="filterCategory('men')" id="tab-men" data-i18n="catMen">Men</button>
+                <button class="tab-btn" onclick="filterCategory('women')" id="tab-women" data-i18n="catWomen">Women</button>
+                <button class="tab-btn" onclick="filterCategory('kids')" id="tab-kids" data-i18n="catKids">Kids</button>
             </div>
 
-            <!-- Readymade Section -->
-            <div id="section-readymade" class="browse-grid fade-in">
-                <!-- Product 1 -->
-                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+            <div class="sort-container fade-in-element">
+                <select class="sort-select" id="sort-select" onchange="sortProducts()">
+                    <option value="" disabled selected data-i18n="sortPlaceholder">Sort By Price</option>
+                    <option value="asc" data-i18n="sortLowToHigh">Price: Low to High</option>
+                    <option value="desc" data-i18n="sortHighToLow">Price: High to Low</option>
+                </select>
+            </div>
+
+            <!-- Unified Product Section -->
+            <div id="unified-grid" class="browse-grid fade-in">
+                <!-- Product 1 (Women) -->
+                <div class="glass-card product-card" data-category="women" data-price="1500" style="max-width: 300px; margin: 0 auto; width: 100%;"
                     onclick="selectProduct('assets/product-dress.png')">
-                    <img src="assets/product-dress.png" alt="Luxury Gown" class="product-img-real">
+                    <img src="assets/product-dress.png" alt="Women's Leggings" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Golden Evening Gown</div>
-                        <div class="product-price">₹ 25,000</div>
+                        <div class="product-title" data-i18n="prodLeggings">Winter Leggings</div>
+                        <div class="product-price" data-i18n="prodPLeggings">₹ 1,500</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'dress-1', name: 'Winter Leggings', price: 1500, image: 'assets/product-dress.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-                <!-- Product 2 -->
-                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                <!-- Product 2 (Men) -->
+                <div class="glass-card product-card" data-category="men" data-price="800" style="max-width: 300px; margin: 0 auto; width: 100%;"
                     onclick="selectProduct('assets/product-suit.png')">
-                    <img src="assets/product-suit.png" alt="Designer Suit" class="product-img-real">
+                    <img src="assets/product-suit.png" alt="Men's Compression Socks" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Italian Wool Suit</div>
-                        <div class="product-price">₹ 32,000</div>
+                        <div class="product-title" data-i18n="prodCompression">Compression Socks</div>
+                        <div class="product-price" data-i18n="prodPCompression">₹ 800</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'suit-1', name: 'Compression Socks', price: 800, image: 'assets/product-suit.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-                <!-- Product 3 -->
-                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                <!-- Product 3 (Women) -->
+                <div class="glass-card product-card" data-category="women" data-price="1200" style="max-width: 300px; margin: 0 auto; width: 100%;"
                     onclick="selectProduct('assets/product-1.png')">
-                    <img src="assets/product-1.png" alt="Silk Saree" class="product-img-real">
+                    <img src="assets/product-1.png" alt="Women's Stockings" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Banarasi Silk Saree</div>
-                        <div class="product-price">₹ 12,000</div>
+                        <div class="product-title" data-i18n="prodStockings">Premium Stockings</div>
+                        <div class="product-price" data-i18n="prodPStockings">₹ 1,200</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'saree-1', name: 'Premium Stockings', price: 1200, image: 'assets/product-1.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-                <!-- Product 4 -->
-                <div class="glass-card product-card" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                <!-- Product 4 (Kids) -->
+                <div class="glass-card product-card" data-category="kids" data-price="250" style="max-width: 300px; margin: 0 auto; width: 100%;"
                     onclick="selectProduct('assets/product-3.png')">
-                    <img src="assets/product-3.png" alt="Scarf" class="product-img-real">
+                    <img src="assets/product-3.png" alt="Kids' Ankle Socks" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Floral Silk Scarf</div>
-                        <div class="product-price">₹ 1,500</div>
+                        <div class="product-title" data-i18n="prodAnkleSocks">Kids Ankle Socks</div>
+                        <div class="product-price" data-i18n="prodPAnkleSocks">₹ 250</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'scarf-1', name: 'Kids Ankle Socks', price: 250, image: 'assets/product-3.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-            </div>
-
-            <!-- Raw Materials Section -->
-            <div id="section-raw" class="browse-grid hidden">
-                <!-- Silk -->
-                <div class="glass-card product-card material-card"
-                    onclick="selectMaterial('silk', 'assets/bg-silk.png')">
-                    <div class="material-preview" style="background-image: url('assets/bg-silk.png');"></div>
+                <!-- Product 5 (Men) -->
+                <div class="glass-card product-card" data-category="men" data-price="650" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/bg-linen.png')">
+                    <img src="assets/bg-linen.png" alt="Men's Cotton Socks" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Royal Gold Silk</div>
-                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹
-                            1,200 / meter</div>
-                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
-                            onclick="toggleSource(event, 'source-silk')">Check Source</button>
-                        <div id="source-silk" class="source-info">
-                            <p><strong>Origin:</strong> Varanasi, India</p>
-                            <p><strong>Grade:</strong> Mulberry AA+</p>
-                        </div>
+                        <div class="product-title" data-i18n="prodCottonSet">Cotton Socks Set</div>
+                        <div class="product-price" data-i18n="prodPCottonSet">₹ 650</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'linen-1', name: 'Cotton Socks Set', price: 650, image: 'assets/bg-linen.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-
-                <!-- Velvet -->
-                <div class="glass-card product-card material-card"
-                    onclick="selectMaterial('velvet', 'assets/bg-velvet.png')">
-                    <div class="material-preview" style="background-image: url('assets/bg-velvet.png');"></div>
+                <!-- Product 6 (Women) -->
+                <div class="glass-card product-card" data-category="women" data-price="950" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/bg-velvet.png')">
+                    <img src="assets/bg-velvet.png" alt="Women's Tights" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Deep Red Velvet</div>
-                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹ 950
-                            / meter</div>
-                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
-                            onclick="toggleSource(event, 'source-velvet')">Check Source</button>
-                        <div id="source-velvet" class="source-info">
-                            <p><strong>Origin:</strong> Kashmir, India</p>
-                            <p><strong>Quality:</strong> Premium Micro-Velvet</p>
-                        </div>
+                        <div class="product-title" data-i18n="prodWinterTights">Winter Tights</div>
+                        <div class="product-price" data-i18n="prodPWinterTights">₹ 950</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'velvet-1', name: 'Winter Tights', price: 950, image: 'assets/bg-velvet.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
-
-                <!-- Linen -->
-                <div class="glass-card product-card material-card"
-                    onclick="selectMaterial('linen', 'assets/bg-linen.png')">
-                    <div class="material-preview" style="background-image: url('assets/bg-linen.png');"></div>
+                <!-- Product 7 (Kids) -->
+                <div class="glass-card product-card" data-category="kids" data-price="450" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-kids-wool.png')">
+                    <img src="assets/product-kids-wool.png" alt="Kids' Winter Wool Socks" class="product-img-real">
                     <div class="product-info">
-                        <div class="product-title">Organic Linen Roll</div>
-                        <div class="product-price" style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">₹ 650
-                            / meter</div>
-                        <button class="btn-outline" style="font-size: 0.8rem; margin-top: 0.5rem;"
-                            onclick="toggleSource(event, 'source-linen')">Check Source</button>
-                        <div id="source-linen" class="source-info">
-                            <p><strong>Origin:</strong> Kochi, Kerala</p>
-                            <p><strong>Type:</strong> 100% Organic</p>
-                        </div>
+                        <div class="product-title" data-i18n="prodKidsWool">Kids Winter Wool Socks</div>
+                        <div class="product-price" data-i18n="prodPKidsWool">₹ 450</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'kids-wool-1', name: 'Kids Winter Wool Socks', price: 450, image: 'assets/product-kids-wool.png'})">Add
+                            to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 8 (Men) -->
+                <div class="glass-card product-card" data-category="men" data-price="1200" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-men-dress.png')">
+                    <img src="assets/product-men-dress.png" alt="Men's Cashmere Dress Socks" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title" data-i18n="prodMenDress">Cashmere Dress Socks</div>
+                        <div class="product-price" data-i18n="prodPMenDress">₹ 1,200</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'men-dress-1', name: 'Cashmere Dress Socks', price: 1200, image: 'assets/product-men-dress.png'})">Add
+                            to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 9 (Women) -->
+                <div class="glass-card product-card" data-category="women" data-price="1800" style="max-width: 300px; margin: 0 auto; width: 100%;"
+                    onclick="selectProduct('assets/product-women-fishnet.png')">
+                    <img src="assets/product-women-fishnet.png" alt="Women's Fishnet Tights" class="product-img-real">
+                    <div class="product-info">
+                        <div class="product-title" data-i18n="prodFishnet">Luxury Fishnet Tights</div>
+                        <div class="product-price" data-i18n="prodPFishnet">₹ 1,800</div>
+                        <button class="btn-primary" data-i18n="addToCart"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem; margin-top: 0.5rem; width: 100%;"
+                            onclick="event.stopPropagation(); addToCart({id: 'women-fishnet-1', name: 'Luxury Fishnet Tights', price: 1800, image: 'assets/product-women-fishnet.png'})">Add
+                            to Cart</button>
                     </div>
                 </div>
             </div>
@@ -261,31 +332,52 @@
 
     <script src="js/main.js"></script>
     <script>
-        function switchTab(tabName) {
+        let currentCategory = 'all';
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
             // Update Buttons
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(`tab-${tabName}`).classList.add('active');
+            document.getElementById(`tab-${category}`).classList.add('active');
 
-            const readymadeSec = document.getElementById('section-readymade');
-            const rawSec = document.getElementById('section-raw');
+            const grid = document.getElementById('unified-grid');
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            
+            // Apply filtering logic
+            cards.forEach(card => {
+                if(category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
 
-            // Update Sections
-            if (tabName === 'readymade') {
-                readymadeSec.classList.remove('hidden');
-                readymadeSec.classList.add('fade-in');
-                rawSec.classList.add('hidden');
+            // Reset background
+            document.getElementById('main-container').style.backgroundImage = 'none';
+            document.getElementById('main-container').classList.remove('focused', 'product-focused');
+            document.querySelector('.browse-container::before').style.background = 'rgba(253, 251, 247, 0.85)';
+            
+            // Re-apply sorting if any
+            sortProducts();
+        }
 
-                // Reset background
-                document.getElementById('main-container').style.backgroundImage = 'none';
-                document.getElementById('main-container').classList.remove('focused');
-                document.getElementById('main-container').classList.remove('product-focused');
-                document.querySelector('.browse-container::before').style.background = 'rgba(253, 251, 247, 0.85)';
-            } else {
-                readymadeSec.classList.add('hidden');
-                rawSec.classList.remove('hidden');
-                rawSec.classList.add('fade-in');
-                // Ensure grid layout is preserved (though removal of .hidden usually suffices, explicit check helps)
-            }
+        function sortProducts() {
+            const select = document.getElementById('sort-select');
+            const order = select.value;
+            if(!order) return;
+
+            const grid = document.getElementById('unified-grid');
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            
+            cards.sort((a, b) => {
+                const priceA = parseInt(a.dataset.price);
+                const priceB = parseInt(b.dataset.price);
+                return order === 'asc' ? priceA - priceB : priceB - priceA;
+            });
+
+            // Re-append sorted elements
+            cards.forEach(card => grid.appendChild(card));
         }
 
         function selectMaterial(type, bgUrl) {
@@ -325,12 +417,11 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            initTypewriter('browse-title', 'Browse Collection', null, () => {
-                // Fade in tabs and grid after title types
+            const localLang = localStorage.getItem('vastreya_lang') || 'en';
+            initTypewriter('browse-title', translations[localLang]['buyerOption'], null, () => {
                 document.getElementById('browse-tabs').classList.add('visible');
-                // Trigger the default tab click or just show it ? The logic is inline currently.
-                // Let's just manually show the first section if not active
-                document.getElementById('section-readymade').classList.add('fade-in');
+                document.getElementById('unified-grid').classList.add('fade-in');
+                filterCategory('all');
             });
         });
     </script>

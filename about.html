@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vastréya - About Us</title>
+    <meta name="description" content="Discover the story behind Vastréya — a premium hosiery marketplace committed to quality, sustainability, and elevating everyday comfort.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── About Page Styles ── */
+        .about-container {
+            padding: 8rem 5% 4rem;
+            min-height: 100vh;
+            background-image: url('assets/hero-bg-dots.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-container::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(253, 251, 247, 0.88);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* Page Hero */
+        .about-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            min-height: 100px;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            color: var(--color-primary-dark);
+            text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Glass Section Cards */
+        .about-section {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: none;
+        }
+
+        .about-section:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.85);
+        }
+
+        .about-section:hover::after {
+            left: 150%;
+            transition: 0.7s ease;
+        }
+
+        .about-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary-dark);
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .about-section p,
+        .about-section li {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .value-card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(212,175,55,0.12);
+            border-color: var(--color-primary);
+        }
+
+        .value-card .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-dark));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.2);
+            transform: translateX(calc(2rem - 5px));
+        }
+
+        .timeline-item h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        /* CTA Banner */
+        .about-cta {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: var(--radius-lg);
+            padding: 3.5rem;
+            text-align: center;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: ctaPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes ctaPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .about-cta h2 {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            border: none;
+        }
+
+        .about-cta p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .about-cta .btn-cta {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--color-primary-dark);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+        }
+
+        .about-cta .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 2.5rem; }
+            .about-section { padding: 2rem; }
+            .about-cta { padding: 2.5rem 2rem; }
+            .about-cta h2 { font-size: 1.6rem; }
+            .stat-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+
+    <header>
+        <div style="position: absolute; left: 5%; z-index: 101; display: flex; align-items: center; gap: 1rem;">
+            <button id="lang-toggle" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+                <span id="lang-toggle-text">हिन्दी</span>
+            </button>
+            <a href="help.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" data-i18n="navHelp">Help</a>
+            <a href="recycle.html" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" data-i18n="navLoop">The Loop</a>
+        </div>
+        <a href="index.html" class="logo" style="text-decoration: none;">Vastréya</a>
+        <nav>
+            <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; align-items: center;">
+                <li>
+                    <button class="btn-outline"
+                        style="border:none; font-size: 1.2rem; cursor: pointer; padding: 0.5rem;"
+                        onclick="searchLogic.open()">
+                        🔍
+                    </button>
+                </li>
+                <li>
+                    <a href="cart.html" class="btn-outline"
+                        style="border:none; font-size: 1.2rem; position: relative; padding: 0.5rem;">
+                        🛒 <span id="cart-count-badge"
+                            style="position: absolute; top: 0; right: 0; background: var(--color-primary-dark); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; opacity: 0; transition: opacity 0.3s;">0</span>
+                    </a>
+                </li>
+                <!-- Auth button injected by JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <div class="about-container">
+        <div class="about-content">
+
+            <!-- Hero -->
+            <div class="about-hero fade-in">
+                <h1 id="about-title" class="typewriter-text" data-i18n="aboutPageTitle"></h1>
+                <p id="about-subtitle" class="fade-in-element" data-i18n="aboutPageSubtitle">
+                    We believe comfort should never compromise elegance. That ethos lives in every stitch, every pair, every interaction.
+                </p>
+            </div>
+
+            <!-- Our Story -->
+            <section class="about-section fade-in" id="our-story">
+                <span class="section-icon">📖</span>
+                <h2 data-i18n="aboutStoryTitle">Our Story</h2>
+                <p data-i18n="aboutStoryP1">
+                    Vastréya was born from a simple frustration: premium hosiery shouldn't be hard to find. In 2024, our founders — a team of textile engineers and fashion enthusiasts — set out to build a marketplace that puts quality, fit, and sustainability at the centre of every purchase.
+                </p>
+                <br>
+                <p data-i18n="aboutStoryP2">
+                    What started as a curated collection of stockings and socks has grown into a full-spectrum hosiery destination — serving women, men, and kids with products that blend everyday comfort with runway-worthy design. Today, Vastréya connects discerning buyers with artisan producers who share our obsession with craft.
+                </p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4 data-i18n="aboutTimeline1Y">2024</h4>
+                        <p data-i18n="aboutTimeline1D">Founded with a curated selection of 30 premium hosiery SKUs.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 data-i18n="aboutTimeline2Y">2025</h4>
+                        <p data-i18n="aboutTimeline2D">Launched "The Loop" — our closed-loop recycling programme for used hosiery.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 data-i18n="aboutTimeline3Y">2026</h4>
+                        <p data-i18n="aboutTimeline3D">Expanded to 500+ products across 14 categories with global shipping.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission -->
+            <section class="about-section fade-in" id="our-mission">
+                <span class="section-icon">🎯</span>
+                <h2 data-i18n="aboutMissionTitle">Our Mission</h2>
+                <p data-i18n="aboutMissionP1">
+                    To make premium-quality hosiery accessible, sustainable, and joyful. We partner directly with manufacturers who use responsibly sourced materials — from Egyptian cotton to recycled nylon — so every purchase feels as good as it looks.
+                </p>
+                <br>
+                <p data-i18n="aboutMissionP2">
+                    We are building a future where fashion and responsibility walk hand in hand. Through transparent supply chains, eco-conscious packaging, and our industry-first recycling programme, we prove that comfort for you doesn't have to cost the planet.
+                </p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-number" data-i18n="aboutStat1Num">500+</span>
+                        <span class="stat-label" data-i18n="aboutStat1Label">Premium Products</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-i18n="aboutStat2Num">50K+</span>
+                        <span class="stat-label" data-i18n="aboutStat2Label">Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-i18n="aboutStat3Num">12K</span>
+                        <span class="stat-label" data-i18n="aboutStat3Label">Pairs Recycled</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-i18n="aboutStat4Num">14</span>
+                        <span class="stat-label" data-i18n="aboutStat4Label">Countries Served</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Values -->
+            <section class="about-section fade-in" id="core-values" style="background: transparent; border: none; box-shadow: none; backdrop-filter: none; padding: 0;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <span class="section-icon">💎</span>
+                    <h2 data-i18n="aboutValuesTitle" style="display: block; text-align: center;">Core Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <span class="value-icon">✨</span>
+                        <h3 data-i18n="aboutValue1Title">Uncompromising Quality</h3>
+                        <p data-i18n="aboutValue1Desc">Every product is tested for durability, comfort, and feel. We reject anything that doesn't meet our exacting standard.</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🌱</span>
+                        <h3 data-i18n="aboutValue2Title">Sustainable First</h3>
+                        <p data-i18n="aboutValue2Desc">From recycled nylon to compostable packaging — sustainability isn't an afterthought, it's our foundation.</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">🤝</span>
+                        <h3 data-i18n="aboutValue3Title">Radical Transparency</h3>
+                        <p data-i18n="aboutValue3Desc">We share exactly where your product comes from, who made it, and what it's made of. No greenwashing, ever.</p>
+                    </div>
+                    <div class="value-card">
+                        <span class="value-icon">💜</span>
+                        <h3 data-i18n="aboutValue4Title">Inclusive Comfort</h3>
+                        <p data-i18n="aboutValue4Desc">Hosiery for every body, every age, every occasion. We design for the full spectrum of human comfort.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <div class="about-cta fade-in">
+                <h2 data-i18n="aboutCtaTitle">Experience the Difference</h2>
+                <p data-i18n="aboutCtaDesc">Join thousands who have made the switch to premium, sustainable hosiery.</p>
+                <a href="browse.html" class="btn-cta nav-btn" data-href="browse.html" data-i18n="buyerOption">Browse Collection</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bg-animation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const localLang = localStorage.getItem('vastreya_lang') || 'en';
+            initTypewriter('about-title', translations[localLang]['aboutPageTitle'] || 'About Vastréya', 'about-subtitle');
+
+            // Scroll-triggered fade-in
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.about-section, .about-cta').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        // Override fade-in to work with IntersectionObserver
+        const style = document.createElement('style');
+        style.textContent = `.about-section.fade-in, .about-cta.fade-in { opacity: 1 !important; transform: translateY(0) !important; }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

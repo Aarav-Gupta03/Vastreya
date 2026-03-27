@@ -33,3 +33,5 @@ Thumbs.db
 users.csv
 
 # Note: sellers.csv is NOT ignored as it appears to be the product catalog/seed data.
+
+/generated/prisma
